@@ -1,19 +1,15 @@
 name = "lunatv-cf"
-compatibility_date = "2024-01-01"
+compatibility_date = "2024-09-23"
 compatibility_flags = ["nodejs_compat"]
 
-[site]
-bucket = ".vercel/output/static"
+# 关键：Pages 项目必须用这个字段指定输出目录
+pages_build_output_dir = ".vercel/output/static"
 
 [[d1_databases]]
 binding = "DB"
 database_name = "lunatv"
 database_id = "7e011ef1-e7fe-428f-81dc-630c3441904a"
-# NOTE: In CI/CD, override via environment variable CF_D1_DATABASE_ID
-# or use `wrangler pages deploy` with --d1 binding flags
 
 [[kv_namespaces]]
 binding = "KV"
 id = "aea7dbd0f3a24b01a5f9de00f91ff4d7"
-# NOTE: In CI/CD, override via environment variable CF_KV_NAMESPACE_ID
-# or use `wrangler pages deploy` with --kv binding flags
